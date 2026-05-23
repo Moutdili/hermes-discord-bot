@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Discord Bot — Documentation Complète</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 20px; background: #1a1a2e; color: #e0e0e0; }
+h1 { color: #ffd700; border-bottom: 2px solid #333; }
+h2 { color: #ffb347; margin-top: 30px; }
+h3 { color: #87ceeb; }
+code { background: #2a2a3e; padding: 2px 6px; border-radius: 3px; }
+pre { background: #0d0d1a; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 13px; }
+table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+th { background: #2a2a3e; padding: 8px; text-align: left; }
+td { padding: 8px; border-bottom: 1px solid #333; }
+a { color: #87ceeb; }
+.nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+.nav a { background: #2a2a3e; padding: 8px 15px; border-radius: 5px; text-decoration: none; }
+.nav a:hover { background: #3a3a5e; }
+.section { background: #0d0d1a; padding: 20px; border-radius: 8px; margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<h1>🎙️ Hermes Discord Voice Gateway Bot</h1>
+<p>Documentation technique complète — 14 fichiers, 3309 lignes de code.</p>
+
+<div class="nav">
+  <a href="#architecture">Architecture</a>
+  <a href="#voice">Pipeline Audio</a>
+  <a href="#methods">Méthodes</a>
+  <a href="#references">Références API</a>
+  <a href="#deploy">Déploiement</a>
+</div>
+
+<h2 id="architecture">📐 Architecture</h2>
+<div class="section">
+<pre>
+Discord Gateway ──→ commands.Bot ──→ bot.tree.command() ──→ AIAgent.run_conversation()
+Discord VC ──→ VoiceReceiver ──→ Whisper API ──→ AIAgent ──→ Réponse texte
+</pre>
+<p><strong>45 commandes slash</strong> (ask, goal, model, sessions, whip, join, leave, kill, stat + 35 Hermes)</p>
+<p><strong>Modèle:</strong> deepseek-v4-flash | <strong>Provider:</strong> DeepSeek API | <strong>Python:</strong> 3.14.4</p>
+</div>
+
+<h2 id="voice">🎙️ Pipeline Audio</h2>
+<div class="section">
+<pre>
+Micro Discord → Opus 64kbps → UDP/RTP (chiffré NaCl) → add_socket_listener
+→ _decode_rtp() → _decrypt() → _decode_opus() → PCM 48kHz stéréo
+→ _buffers[0] → _poll_silence() → VAD RMS → FLUSH → PCM→WAV
+→ Whisper API → texte → AIAgent.run_conversation() → Réponse Discord
+</pre>
+</div>
+
+<h2 id="methods">📚 Documentation des Méthodes</h2>
+<table>
+<tr><th>Document</th><th>Contenu</th></tr>
+<tr><td><a href="ROUNDMAP.md">ROUNDMAP.md</a></td><td>Cartographie complète (14 fichiers, rôles, statuts)</td></tr>
+<tr><td><a href="ARCHITECTURE.md">ARCHITECTURE.md</a></td><td>Architecture, flux, compatibilité Python 3.14</td></tr>
+<tr><td><a href="VOICE.md">VOICE.md</a></td><td>Pipeline audio (RTP→Opus→PCM→VAD→Whisper)</td></tr>
+<tr><td><a href="DEPENDENCIES.md">DEPENDENCIES.md</a></td><td>8 dépendances documentées</td></tr>
+<tr><td><a href="DEPLOY.md">DEPLOY.md</a></td><td>Guide de déploiement</td></tr>
+<tr><td><a href="METHODS_DISCORD.md">METHODS_DISCORD.md</a></td><td>10 méthodes discord.py</td></tr>
+<tr><td><a href="METHODS_VOICE.md">METHODS_VOICE.md</a></td><td>12 méthodes audio (RTP→Whisper)</td></tr>
+<tr><td><a href="METHODS_AIAGENT.md">METHODS_AIAGENT.md</a></td><td>AIAgent + 5 workarounds Python 3.14</td></tr>
+</table>
+
+<h2 id="references">🔗 Références API Externes</h2>
+<table>
+<tr><th>Document</th><th>Source</th></tr>
+<tr><td><a href="REF_WHISPER_API.md">REF_WHISPER_API.md</a></td><td>platform.openai.com/docs — API Speech-to-Text</td></tr>
+<tr><td><a href="REF_DEEPSEEK_API.md">REF_DEEPSEEK_API.md</a></td><td>api-docs.deepseek.com — Modèles et pricing</td></tr>
+</table>
+
+<h2 id="deploy">🚀 Déploiement</h2>
+<div class="section">
+<pre>cd ~/hermes-discord-bot
+source .venv/bin/activate
+python3 -u main.py > /tmp/hermes-main.log 2>&1 &</pre>
+<p>Logs: <code>tail -f /tmp/hermes-main.log</code></p>
+<p>Nettoyage zombies: <code>/kill all</code> dans Discord</p>
+</div>
+
+<hr>
+<p><em>Documentation générée le 2026-05-22. Projet maintenu pour déploiement long terme.</em></p>
+
+</body>
+</html>

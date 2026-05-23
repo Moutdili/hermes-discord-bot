@@ -1,0 +1,22 @@
+# Hermes Discord Voice Gateway Bot
+# Dépendances Python — compatible Python 3.10+
+
+# Discord
+discord.py[voice]>=2.3.0,<3.0.0
+
+# Audio processing
+PyNaCl>=1.5.0          # Décryptage RTP voix Discord (NaCl + DAVE E2EE)
+opuslib>=3.0.1         # Décodage Opus → PCM (via libopus système)
+
+# STT — OpenAI Whisper API
+openai>=1.30.0         # Client OpenAI async pour Whisper
+
+# Async & HTTP
+aiohttp>=3.9.0         # Requêtes HTTP async (Whisper API)
+aiosqlite>=0.20.0      # SQLite async pour état des tâches
+
+# Config
+python-dotenv>=1.0.0   # Chargement .env
+
+# Utilitaires
+psutil>=5.9.0          # Supervision du process Hermes

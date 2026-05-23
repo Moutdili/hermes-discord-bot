@@ -1,0 +1,42 @@
+[Unit]
+Description=Hermes Discord Voice Gateway Bot
+Documentation=https://github.com/NousResearch/hermes-agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mio
+WorkingDirectory=/home/mio/hermes-discord-bot
+Environment=PATH=/home/mio/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PYTHONUNBUFFERED=1
+
+# Activation de l'environnement virtuel Python (créez-le d'abord)
+ExecStartPre=/bin/bash -c 'test -f .env || (echo "❌ Fichier .env manquant" && exit 1)'
+ExecStart=/home/mio/hermes-discord-bot/.venv/bin/python /home/mio/hermes-discord-bot/bot.py
+
+# Redémarrage automatique
+Restart=on-failure
+RestartSec=10
+StartLimitInterval=300
+StartLimitBurst=5
+
+# Logs
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=hermes-discord-bot
+
+# Timeout de démarrage (Hermes peut prendre quelques secondes à s'initialiser)
+TimeoutStartSec=30
+TimeoutStopSec=30
+
+# Sécurité
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/mio/hermes-discord-bot /home/mio/.hermes/sessions /home/mio/.hermes/logs
+ReadOnlyPaths=/home/mio/.hermes/config.yaml /home/mio/.hermes/.env
+
+[Install]
+WantedBy=multi-user.target

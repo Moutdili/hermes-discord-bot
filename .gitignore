@@ -1,0 +1,43 @@
+# =============================================================================
+# Gitignore — Hermes Discord Voice Gateway Bot
+# =============================================================================
+
+# Sensitive configuration (contains real API keys, tokens)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+
+# Temporary files
+/tmp/*
+*.tmp
+*.log
+
+# Audio cache (generated at runtime)
+audio_cache/
+audio/*.mp3
+!audio/.gitkeep
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Hermes runtime data (session dumps, state DBs)
+*.db
+sessions/
+logs/

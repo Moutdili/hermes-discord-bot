@@ -1,0 +1,242 @@
+[
+  {
+    "name": "ask",
+    "description": "Parler a Hermes",
+    "options": [
+      {
+        "name": "message",
+        "description": "Instruction",
+        "type": 3,
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "join",
+    "description": "Rejoindre ton VC"
+  },
+  {
+    "name": "leave",
+    "description": "Quitter VC"
+  },
+  {
+    "name": "whip",
+    "description": "Jouer un son",
+    "options": [
+      {
+        "name": "sound",
+        "description": "retry/goal/both",
+        "type": 3,
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "kill",
+    "description": "Tuer processus",
+    "options": [
+      {
+        "name": "target",
+        "description": "list/1/2/vc/all",
+        "type": 3,
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "stat",
+    "description": "Status du bot"
+  },
+  {
+    "name": "new",
+    "description": "Nouvelle session (alias: reset)"
+  },
+  {
+    "name": "topic",
+    "description": "Sessions Telegram DM par sujet"
+  },
+  {
+    "name": "clear",
+    "description": "Nouvelle session + clear ecran"
+  },
+  {
+    "name": "redraw",
+    "description": "Re-dessiner le TUI"
+  },
+  {
+    "name": "history",
+    "description": "Historique de la conversation"
+  },
+  {
+    "name": "save",
+    "description": "Sauvegarder la conversation"
+  },
+  {
+    "name": "retry",
+    "description": "Relancer le dernier message"
+  },
+  {
+    "name": "undo",
+    "description": "Supprimer le dernier echange"
+  },
+  {
+    "name": "title",
+    "description": "Titrer la session"
+  },
+  {
+    "name": "handoff",
+    "description": "Transferer la session vers une plateforme"
+  },
+  {
+    "name": "branch",
+    "description": "Brancher la session (alias: fork)"
+  },
+  {
+    "name": "compress",
+    "description": "Compresser le contexte"
+  },
+  {
+    "name": "rollback",
+    "description": "Restaurer un checkpoint fichier"
+  },
+  {
+    "name": "snapshot",
+    "description": "Snapshot de config/etat"
+  },
+  {
+    "name": "stop",
+    "description": "Arreter tous les processus de fond"
+  },
+  {
+    "name": "background",
+    "description": "Tache de fond (alias: bg, btw)"
+  },
+  {
+    "name": "agents",
+    "description": "Agents actifs et taches"
+  },
+  {
+    "name": "queue",
+    "description": "File d attente"
+  },
+  {
+    "name": "steer",
+    "description": "Injecter un message apres le prochain tool call"
+  },
+  {
+    "name": "goal",
+    "description": "Objectif permanent"
+  },
+  {
+    "name": "subgoal",
+    "description": "Gerer les sous-objectifs"
+  },
+  {
+    "name": "status",
+    "description": "Infos de session"
+  },
+  {
+    "name": "resume",
+    "description": "Reprendre une session"
+  },
+  {
+    "name": "sessions",
+    "description": "Parcourir les sessions"
+  },
+  {
+    "name": "config",
+    "description": "Voir la configuration"
+  },
+  {
+    "name": "model",
+    "description": "Changer de modele"
+  },
+  {
+    "name": "personality",
+    "description": "Changer de personnalite"
+  },
+  {
+    "name": "verbose",
+    "description": "Mode verbeux (off/new/all/verbose)"
+  },
+  {
+    "name": "yolo",
+    "description": "Mode automatique sans confirmation"
+  },
+  {
+    "name": "reasoning",
+    "description": "Gerer le raisonnement"
+  },
+  {
+    "name": "fast",
+    "description": "Mode rapide"
+  },
+  {
+    "name": "tools",
+    "description": "Gerer les outils"
+  },
+  {
+    "name": "toolsets",
+    "description": "Lister les toolsets"
+  },
+  {
+    "name": "skills",
+    "description": "Gerer les skills"
+  },
+  {
+    "name": "bundles",
+    "description": "Lister les bundles de skills"
+  },
+  {
+    "name": "cron",
+    "description": "Taches planifiees"
+  },
+  {
+    "name": "curator",
+    "description": "Maintenance des skills"
+  },
+  {
+    "name": "kanban",
+    "description": "Tableau multi-agent"
+  },
+  {
+    "name": "reload",
+    "description": "Recharger .env"
+  },
+  {
+    "name": "reload-mcp",
+    "description": "Recharger les serveurs MCP"
+  },
+  {
+    "name": "reload-skills",
+    "description": "Re-scanner les skills"
+  },
+  {
+    "name": "browser",
+    "description": "Connecter le navigateur"
+  },
+  {
+    "name": "plugins",
+    "description": "Lister les plugins"
+  },
+  {
+    "name": "commands",
+    "description": "Browse les commandes et skills"
+  },
+  {
+    "name": "help",
+    "description": "Aide et commandes dispo"
+  },
+  {
+    "name": "restart",
+    "description": "Redemarrer le gateway"
+  },
+  {
+    "name": "usage",
+    "description": "Tokens et rate limits"
+  },
+  {
+    "name": "insights",
+    "description": "Analyses d utilisation"
+  }
+]
