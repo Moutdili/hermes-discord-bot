@@ -8,7 +8,7 @@
       ██║  ██║ ███████╗ ██║  ██║ ██║ ╚═╝ ██║ ███████╗ ███████║
       ╚═╝  ╚═╝ ╚══════╝ ╚═╝  ╚═╝ ╚═╝     ╚═╝ ╚══════╝ ╚══════╝
 
-              Discord Voice AI Companion  —  喋れるボット
+              Discord Voice AI Companion  —  
 ```
 
 A bidirectional gateway between Discord and the autonomous Hermes Agent. Talk to
