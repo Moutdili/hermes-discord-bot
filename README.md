@@ -582,7 +582,7 @@ passthrough mode falls back to NaCl-decrypted data.
 | **Discord API** | [discord.py](https://github.com/Rapptz/discord.py) — Python Discord library |
 | **Opus Codec** | [libopus](https://opus-codec.org/) — low-latency audio codec |
 | **Encryption** | [libsodium](https://libsodium.org) — NaCl/DAVE transport security |
-| **SOUL.md** | Mio — personality design and kawaii vibes |
+| **SOUL.md** | [Dr.Moutdili](https://github.com/Moutdili)— personality design and kawaii vibes |
 
 Built with love on **btop** (Mio's PC running Fedora 44). Ehhhh ouiiii ✨🚀
 
